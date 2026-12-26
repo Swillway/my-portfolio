@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swillway — веб-разработчик</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: Manrope, sans-serif; color-scheme: dark; }
+  h1, h2 { font-family: Unbounded, sans-serif; }
+  .field { display:block; width:100%; margin-top:.25rem; padding:.75rem 1rem; border-radius:.5rem; border:1px solid #3f3f46; background:#18181b; font-size:1rem; }
+</style>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+<div class="mx-auto max-w-2xl px-5">
+
+  <header class="flex items-center justify-between border-b border-zinc-800 py-4">
+    <span class="text-lg font-bold text-white">Swillway</span>
+    <!-- Замените https://t.me на свою ссылку -->
+    <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="rounded-full border border-lime-300 px-4 py-2 text-sm text-lime-300">Написать в Telegram</a>
+  </header>
+
+  <main>
+    <section class="py-16">
+      <h1 class="text-3xl leading-tight text-white sm:text-5xl">Сайты, которые работают на ваше дело</h1>
+      <p class="mt-5 text-lg">Я веб-разработчик. Создаю быстрые, адаптивные и защищённые сайты для бизнеса и специалистов.</p>
+    </section>
+
+    <section class="py-8">
+      <h2 class="text-2xl text-white">Проекты</h2>
+      <article class="mt-5 rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
+        <h3 class="text-xl font-bold text-white">Лендинг студии маникюра</h3>
+        <p class="mt-2">Демо-проект: прайс, галерея и форма записи с проверкой данных.</p>
+        <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+          <li class="rounded bg-zinc-800 px-2 py-1">HTML5</li>
+          <li class="rounded bg-zinc-800 px-2 py-1">Tailwind CSS</li>
+          <li class="rounded bg-zinc-800 px-2 py-1">Vanilla JS</li>
+          <li class="rounded bg-zinc-800 px-2 py-1">Mobile-first</li>
+        </ul>
+        <a href="demo-nails.html" class="mt-5 block rounded-xl bg-lime-300 py-4 text-center font-bold text-zinc-950">Смотреть живое демо</a>
+      </article>
+    </section>
+
+    <section class="py-8">
+      <h2 class="text-2xl text-white">Обсудим проект</h2>
+      <p class="mt-2 text-sm text-zinc-400">Форма демонстрационная: сообщения никуда не отправляются. Для связи пишите в Telegram.</p>
+      <form id="form" novalidate class="mt-5 space-y-4">
+        <label class="block">Имя<input class="field" name="name" autocomplete="name" maxlength="40"></label>
+        <label class="block">Email или Telegram<input class="field" name="contact" maxlength="60" placeholder="@username"></label>
+        <label class="block">О задаче<textarea class="field" name="message" rows="4" maxlength="500"></textarea></label>
+        <div class="absolute -left-[9999px]" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="w-full rounded-xl bg-white py-4 font-bold text-zinc-950">Проверить форму</button>
+        <p id="status" role="status" class="break-words"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="py-8 text-sm text-zinc-500">© 2026 Swillway</footer>
+</div>
+
+<script>
+const form = document.getElementById('form');
+const status = document.getElementById('status');
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  if (data.website) return; // honeypot
+
+  const name = data.name.trim();
+  const contact = data.contact.trim();
+  let error = '';
+  if (name.length < 2) error = 'Введите имя: минимум 2 символа.';
+  else if (!/^(@[A-Za-z0-9_]{5,32}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(contact)) error = 'Укажите email или @username в Telegram.';
+  else if (data.message.trim().length < 10) error = 'Опишите задачу: минимум 10 символов.';
+
+  status.className = 'break-words ' + (error ? 'text-red-400' : 'text-lime-300');
+  status.textContent = error || `${name}, форма заполнена верно. Это демо, сообщение не отправлено.`;
+  if (!error) form.reset();
+});
+</script>
+</body>
+</html>
