@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth scroll-pt-12 motion-reduce:scroll-auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Миндаль — студия маникюра</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { cream: '#FBF6F0', nude: '#E8D3C5', rose: '#C99F8F', graphite: '#2E2C2F' },
+  fontFamily: { sans: ['Manrope', 'sans-serif'], serif: ['Cormorant Garamond', 'serif'] }
+} } };
+</script>
+<style>
+  .nail { width: 13%; border-radius: 999px 999px 40% 40%; box-shadow: inset 5px 0 8px #ffffff66; }
+  .field { display:block; width:100%; margin-top:.25rem; padding:.75rem 1rem; border-radius:.75rem; background:#fff; color:#2E2C2F; font-size:1rem; }
+</style>
+</head>
+<body class="bg-cream text-graphite font-sans antialiased">
+
+<div class="fixed inset-x-0 top-0 z-50 flex justify-between gap-2 bg-graphite px-4 py-2 text-xs text-cream">
+  <span>Демо-проект из портфолио</span>
+  <a href="index.html" class="underline underline-offset-2">← Назад в портфолио</a>
+</div>
+
+<main class="mx-auto max-w-3xl px-5 pt-9">
+
+  <header class="py-14 text-center">
+    <p class="font-serif text-2xl">Миндаль</p>
+    <div class="mx-auto my-8 flex h-44 w-56 items-end justify-center gap-2 rounded-t-full bg-nude pb-6" aria-hidden="true">
+      <i class="nail h-20 bg-rose"></i><i class="nail h-28 bg-cream"></i><i class="nail h-32 bg-graphite"></i><i class="nail h-28 bg-cream"></i><i class="nail h-20 bg-rose"></i>
+    </div>
+    <h1 class="font-serif text-5xl font-semibold leading-none sm:text-6xl">Ваши руки говорят раньше вас</h1>
+    <p class="mx-auto mt-5 max-w-sm">Маникюр в спокойных оттенках и без спешки: аккуратная форма, ровное покрытие и час только для себя.</p>
+    <a href="#booking" class="mt-7 inline-block rounded-full bg-graphite px-10 py-4 font-semibold text-cream">Записаться</a>
+  </header>
+
+  <section class="py-10">
+    <h2 class="font-serif text-4xl">Прайс-лист</h2>
+    <ul id="prices" class="mt-5 grid gap-3 sm:grid-cols-2"></ul>
+  </section>
+
+  <section class="py-10">
+    <h2 class="font-serif text-4xl">Галерея работ</h2>
+    <div id="gallery" class="mt-5 grid grid-cols-2 gap-3"></div>
+  </section>
+
+  <section class="py-10">
+    <h2 class="font-serif text-4xl">Почему мы</h2>
+    <dl class="mt-5 divide-y divide-nude">
+      <div class="py-4"><dt class="font-semibold">Стерильность по СанПиН</dt><dd>Инструменты дезинфицируем и стерилизуем после каждого гостя, крафт-пакет вскрываем при вас.</dd></div>
+      <div class="py-4"><dt class="font-semibold">Гарантия 7 дней</dt><dd>Если появится скол или отслойка, бесплатно исправим.</dd></div>
+      <div class="py-4"><dt class="font-semibold">Комфорт и сервис</dt><dd>Мягкие кресла, чай или кофе и запись без очередей.</dd></div>
+    </dl>
+  </section>
+
+  <section id="booking" class="my-10 rounded-3xl bg-nude p-5 sm:p-8">
+    <h2 class="font-serif text-4xl">Запись</h2>
+    <form id="form" novalidate class="mt-4 space-y-4">
+      <label class="block">Имя<input class="field" name="name" autocomplete="name" maxlength="40"></label>
+      <label class="block">Телефон<input class="field" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+7 700 000 00 00"></label>
+      <label class="block">Услуга<select class="field" name="service"><option value="">Выберите услугу</option></select></label>
+      <label class="block">Дата<input class="field" name="date" type="date"></label>
+      <div class="absolute -left-[9999px]" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <p id="error" class="font-semibold text-red-800" role="alert"></p>
+      <button class="w-full rounded-full bg-graphite py-4 font-semibold text-cream">Записаться</button>
+    </form>
+  </section>
+</main>
+
+<footer class="pb-8 text-center text-sm">Миндаль — вымышленная студия, заявки никуда не отправляются.</footer>
+
+<div id="toast" role="status" class="fixed inset-x-4 bottom-4 z-50 mx-auto hidden max-w-md rounded-2xl bg-graphite p-5 text-cream shadow-xl">
+  <p class="font-serif text-2xl">Заявка принята</p>
+  <p id="toastText" class="mt-1 break-words"></p>
+  <p class="mt-1 text-sm opacity-70">Это демо: данные не отправлены и не сохранены.</p>
+  <button id="close" type="button" class="mt-3 underline">Закрыть</button>
+</div>
+
+<script>
+const services = [
+  ['Маникюр без покрытия', '45 мин', 5000],
+  ['Маникюр с гель-лаком', '1 ч 30 мин', 9000],
+  ['Укрепление и покрытие', '2 ч', 11000],
+  ['Наращивание ногтей', '3 ч', 17000],
+  ['Дизайн всех ногтей', '30 мин', 3000]
+];
+const works = [
+  ['Молочный нюд', 'Полупрозрачное покрытие на миндальной форме', '#F1E3DA'],
+  ['Пудровый', 'Тёплый розово-бежевый с глянцем', '#C99F8F'],
+  ['Графит', 'Глубокий тёмный цвет на короткой длине', '#2E2C2F'],
+  ['Мягкий френч', 'Нюдовая база и кремовый кончик', 'linear-gradient(#FFF9F0 28%, #DDB9A8 29%)']
+];
+
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  node.className = cls;
+  if (text) node.textContent = text;
+  return node;
+};
+const form = document.getElementById('form');
+const error = document.getElementById('error');
+const toast = document.getElementById('toast');
+
+services.forEach(([name, time, price]) => {
+  const card = el('li', 'rounded-2xl bg-white p-4');
+  const row = el('div', 'mt-2 flex justify-between');
+  row.append(el('span', 'text-sm opacity-70', time), el('strong', '', price.toLocaleString('ru-RU') + ' ₸'));
+  card.append(el('h3', 'font-semibold', name), row);
+  document.getElementById('prices').append(card);
+  form.elements.service.add(new Option(name, name));
+});
+
+works.forEach(([name, text, color]) => {
+  const figure = el('figure', '');
+  const art = el('div', 'flex aspect-square items-end justify-center gap-2 rounded-2xl bg-nude pb-5');
+  art.setAttribute('aria-hidden', 'true');
+  ['45%', '62%', '55%'].forEach(height => {
+    const nail = el('i', 'nail');
+    nail.style.height = height;
+    nail.style.width = '18%';
+    nail.style.background = color;
+    art.append(nail);
+  });
+  const caption = el('figcaption', 'mt-2 text-sm');
+  caption.append(el('strong', 'block', name), text);
+  figure.append(art, caption);
+  document.getElementById('gallery').append(figure);
+});
+
+const today = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+};
+form.elements.date.min = today();
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  if (data.website) return; // honeypot: заполняют только боты
+
+  const name = data.name.trim();
+  const digits = data.phone.replace(/\D/g, '');
+  const checks = [
+    ['name', /^[\p{L} '-]{2,40}$/u.test(name), 'Введите имя: от 2 букв, без цифр.'],
+    ['phone', /^[\d\s()+-]+$/.test(data.phone) && /^[78]\d{10}$/.test(digits), 'Введите номер в формате +7 700 000 00 00.'],
+    ['service', data.service, 'Выберите услугу.'],
+    ['date', data.date && data.date >= today(), 'Выберите сегодняшнюю или будущую дату.']
+  ];
+  checks.forEach(([field]) => form.elements[field].removeAttribute('aria-invalid'));
+  const failed = checks.find(check => !check[1]);
+  error.textContent = failed ? failed[2] : '';
+  if (failed) {
+    form.elements[failed[0]].setAttribute('aria-invalid', 'true');
+    form.elements[failed[0]].focus();
+    return;
+  }
+
+  const date = data.date.split('-').reverse().join('.');
+  document.getElementById('toastText').textContent = `${name}, вы выбрали: ${data.service}, ${date}.`;
+  toast.classList.remove('hidden');
+  form.reset();
+});
+
+document.getElementById('close').addEventListener('click', () => toast.classList.add('hidden'));
+</script>
+</body>
+</html>
